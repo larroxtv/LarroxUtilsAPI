@@ -1,0 +1,10 @@
+dev\larrox\HashMapUtil.class
+dev\larrox\HashMapUtil$Builder.class
+dev\larrox\ConfigManager.class
+dev\larrox\PlayerUtil.class
+dev\larrox\SkullUtil.class
+dev\larrox\manager\BooleanManager.class
+dev\larrox\TaskUtil.class
+dev\larrox\Logger.class
+dev\larrox\ItemBuilder.class
+dev\larrox\ChatUtil.class

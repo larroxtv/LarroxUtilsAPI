@@ -2,6 +2,7 @@ package dev.larrox;
 
 import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitTask;
 
 public class TaskUtil {
 
@@ -27,28 +28,28 @@ public class TaskUtil {
     /**
      * Führt eine Aufgabe einmalig verzögert aus.
      */
-    public void runLater(Runnable task, int days, int hours, int minutes, int seconds, int ticks) {
+    public BukkitTask runLater(Runnable task, int days, int hours, int minutes, int seconds, int ticks) {
         long delay = toTicks(days, hours, minutes, seconds, ticks);
-        Bukkit.getScheduler().runTaskLater(plugin, task, delay);
+        return Bukkit.getScheduler().runTaskLater(plugin, task, delay);
     }
 
     /**
      * Führt eine Aufgabe wiederholt aus.
      */
-    public void runTimer(Runnable task,
+    public BukkitTask runTimer(Runnable task,
                          int delayDays, int delayHours, int delayMinutes, int delaySeconds, int delayTicks,
                          int periodDays, int periodHours, int periodMinutes, int periodSeconds, int periodTicks) {
 
         long delay = toTicks(delayDays, delayHours, delayMinutes, delaySeconds, delayTicks);
         long period = toTicks(periodDays, periodHours, periodMinutes, periodSeconds, periodTicks);
 
-        Bukkit.getScheduler().runTaskTimer(plugin, task, delay, period);
+        return Bukkit.getScheduler().runTaskTimer(plugin, task, delay, period);
     }
 
     /**
      * Führt eine Aufgabe sofort auf dem Bukkit-Thread aus.
      */
-    public void run(Runnable task) {
-        Bukkit.getScheduler().runTask(plugin, task);
+    public BukkitTask run(Runnable task) {
+        return Bukkit.getScheduler().runTask(plugin, task);
     }
 }
